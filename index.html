@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yesvanth Vishva G | Pro Developer Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <style>
+        /* --- GLOBAL STYLES & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; /* Enables native smooth scrolling */
+            cursor: none;
+        }
+
+        body {
+            font-family: "PT Mono", monospace !important;
+            -webkit-font-smoothing: antialiased;
+            background-image: linear-gradient(to left, rgb(27 20 41), rgb(20 15 35));
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        :root {
+            --accent-color: #c770f0; 
+            --accent-glow: rgba(199, 112, 240, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(200, 112, 240, 0.2);
+        }
+
+        .purple-text { color: var(--accent-color); }
+
+        /* --- PRO CUSTOM CURSOR --- */
+        .cursor-dot {
+            position: fixed;
+            width: 8px; height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .cursor-outline {
+            position: fixed;
+            width: 40px; height: 40px;
+            border: 2px solid var(--accent-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* --- SCROLL REVEAL ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 100%;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BACKGROUND --- */
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: -1;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(20, 15, 35, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover, nav a.active-link { 
+            color: var(--accent-color); 
+            transform: translateY(-2px); 
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* --- SECTIONS (PERFECTLY EQUAL SPACING) --- */
+        section {
+            min-height: 100vh;
+            padding: 140px 10%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; 
+        }
+
+        h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 5vw, 4.5rem); margin-bottom: 20px; font-weight: 700; line-height: 1.1;}
+        h2 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin-bottom: 60px; text-align: center; font-weight: 700;}
+        h3.section-subtitle { text-align: center; margin-bottom: 40px; margin-top: 20px; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+
+        .name-inline {
+            white-space: nowrap;
+            font-size: clamp(1.8rem, 4vw, 4.5rem); 
+        }
+
+        /* --- HERO LAYOUT & IMAGE ANIMATIONS --- */
+        .hero-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap-reverse;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 40px var(--accent-glow);
+            border-radius: 20px; 
+            animation: float 6s ease-in-out infinite; 
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .typewriter-text {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            height: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .hero-content p { font-size: 1.2rem; max-width: 650px; color: #a0a0a0; line-height: 1.8;}
+
+        /* --- 3D CARDS (Projects & Experience) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .card:hover::before { transform: translateX(100%); }
+        .card:hover { border-color: var(--accent-glow); box-shadow: 0 10px 40px rgba(199, 112, 240, 0.15); }
+
+        .card h3 { color: #fff; margin-bottom: 10px; font-family: 'Outfit', sans-serif; font-size: 1.6rem;}
+        .card span { display: block; margin-bottom: 20px; font-size: 0.95rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 1px;}
+        .card p { color: #b3b3b3; line-height: 1.8;}
+        .card ul { padding-left: 20px; color: #b3b3b3; margin-top: 10px; line-height: 1.8;}
+        .card li { margin-bottom: 12px; }
+
+        /* --- SKILLS --- */
+        .skills-wrapper { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px;}
+        .skill-badge {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.02);
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .skill-badge:hover { 
+            background: var(--accent-color); 
+            color: #fff; 
+            border-color: var(--accent-color);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        /* --- CONTACT --- */
+        .contact-section { text-align: center; margin: 0 auto; width: 100%; max-width: 900px;}
+        .contact-links { margin-top: 40px; display: flex; justify-content: center; gap: 25px; flex-wrap: wrap;}
+        .contact-links a {
+            padding: 15px 35px;
+            border: 1px solid var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+        
+        .contact-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--accent-color);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom center;
+            transition: transform 0.3s ease;
+        }
+        .contact-links a:hover::after { transform: scaleY(1); }
+
+        /* --- MOBILE & TABLET RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .cursor-dot, .cursor-outline { display: none !important; }
+            * { cursor: auto !important; }
+
+            nav {
+                padding: 15px;
+                justify-content: center;
+                gap: 15px;
+                background: rgba(20, 15, 35, 0.98);
+            }
+            
+            nav a { font-size: 0.85rem; padding-bottom: 2px;}
+
+            section { padding: 140px 5% 80px; }
+
+            h1 { font-size: 2rem; }
+            h2 { font-size: 2.5rem; margin-bottom: 40px;}
+            
+            .hero-wrapper {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-content { align-items: center; }
+            .hero-content p { font-size: 1rem; }
+
+            .grid-container { grid-template-columns: 1fr; gap: 30px; }
+
+            .card { padding: 25px; }
+            .card h3 { font-size: 1.4rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div id="particles-js"></div>
+
+    <nav id="navbar">
+        <a href="#home" class="nav-link active-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <section id="home">
+        <div class="hero-wrapper reveal active">
+            <div class="hero-content">
+                <h1 style="font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 10px; color: #a0a0a0;">Hi There! <span style="display:inline-block; animation: wave 2.5s infinite; transform-origin: 70% 70%;">👋🏻</span></h1>
+                
+                <h1>I'M <span class="purple-text name-inline">YESVANTH VISHVA G</span></h1>
+                
+                <div class="typewriter-text" id="typewriter"></div>
+                
+                <p>Passionate about building scalable AI solutions and competitive coding. Bridging the gap between cutting-edge Machine Learning and real-world applications.</p>
+            </div>
+            
+            <div class="hero-image">
+                <img src="index.jpg" alt="Yesvanth Vishva G">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="reveal" style="width: 100%; max-width: 900px;">
+            <h2>About <span class="purple-text">Me</span></h2>
+            
+            <div class="card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="margin-bottom: 60px; text-align: center;">
+                <p style="font-size: 1.15rem; color: #b3b3b3;">
+                    I am an AI & ML undergraduate at Panimalar Engineering College (CGPA 8.32) passionate about building real-world AI solutions. I have developed projects including a Smart Shopping Trolley (ICSSAS 2025) and an NLP-based Sentiment Analysis model (87% accuracy on 10,000+ texts), with strong skills in Python, Java, SQL, and Data Structures.
+                    <br><br>
+                    I secured 1st Prize in the ASIMOV 24 Debugging Contest at SRM College and hold certifications in Oracle Cloud AI Foundations and Network Fundamentals. I aspire to become a high-impact AI/ML engineer building scalable and meaningful technology solutions.
+                </p>
+            </div>
+
+            <h3 class="section-subtitle">Education</h3>
+            
+            <div class="card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="margin-bottom: 30px; text-align: center;">
+                <h3>Bachelor of Technology (B.Tech) - Artificial Intelligence and Machine Learning</h3>
+                <span>2023 – 2027 | Panimalar Engineering College, Chennai</span>
+                <p>Cumulative Grade Point Average (CGPA) - <strong style="color: #fff; font-size: 1.1rem;">8.32 / 10</strong></p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="text-align: center;">
+                <h3>Computer Science (DEP)</h3>
+                <span>June 2009 - March 2023 | Saraswathi Mat Hir Sec School, Villupuram</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="reveal" style="width: 100%;">
+            <h2><span class="purple-text">Skills</span></h2>
+            <div class="grid-container" style="margin: 0 auto;">
+                <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="text-align: center;">
+                    <h3>Programming Languages</h3>
+                    <div class="skills-wrapper">
+                        <div class="skill-badge">Python</div>
+                        <div class="skill-badge">Java</div>
+                        <div class="skill-badge">SQL</div>
+                    </div>
+                </div>
+
+                <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="text-align: center;">
+                    <h3>Web Development</h3>
+                    <div class="skills-wrapper">
+                        <div class="skill-badge">HTML</div>
+                        <div class="skill-badge">CSS</div>
+                        <div class="skill-badge">JavaScript</div>
+                    </div>
+                </div>
+
+                <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="text-align: center;">
+                    <h3>Machine Learning & AI</h3>
+                    <div class="skills-wrapper">
+                        <div class="skill-badge">NLP</div>
+                        <div class="skill-badge">TensorFlow</div>
+                        <div class="skill-badge">Pandas</div>
+                        <div class="skill-badge">NumPy</div>
+                    </div>
+                </div>
+
+                <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="text-align: center;">
+                    <h3>CS Fundamentals</h3>
+                    <div class="skills-wrapper">
+                        <div class="skill-badge">OOPs</div>
+                        <div class="skill-badge">DSA</div>
+                        <div class="skill-badge">DBMS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="reveal" style="width: 100%; max-width: 900px;">
+            <h2>My <span class="purple-text">Experience</span></h2>
+            <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <h3>Web Development Intern</h3>
+                <span>CodeBind Technologies</span>
+                <ul>
+                    <li>Contributed to the design, development, and maintenance of responsive web applications, leveraging technologies such as HTML, CSS, JavaScript, and modern frameworks.</li>
+                    <li>Refined my coding, problem-solving, and analytical skills through hands-on experience in both front-end and back-end development.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="reveal" style="width: 100%;">
+            <h2><span class="purple-text">Projects</span></h2>
+            <div class="grid-container" style="margin: 0 auto;">
+                <div class="card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                    <h3>Smart Shopping Trolley</h3>
+                    <span>ICSSAS 2025 | December</span>
+                    <ul>
+                        <li>Designed and implemented an automated Smart Shopping Trolley system.</li>
+                        <li>Showcased the working prototype successfully during the December event.</li>
+                    </ul>
+                </div>
+
+                <div class="card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                    <h3>Sentiment Analysis (NLP)</h3>
+                    <span>Machine Learning</span>
+                    <ul>
+                        <li>Processed 10,000+ texts using TF-IDF with 87% accuracy and 20% preprocessing improvement.</li>
+                    </ul>
+                </div>
+
+                <div class="card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                    <h3>Smart Parking System</h3>
+                    <span>Techathon Project</span>
+                    <ul>
+                        <li>Automated real-time parking detection increasing efficiency by 30%.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="reveal" style="width: 100%; max-width: 900px;">
+            <h2><span class="purple-text">Achievements</span></h2>
+            <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <h3>Hackathons & Contests</h3>
+                <ul>
+                    <li><strong>ASIMOV 24 Debugging Contest</strong> – 1st Prize</li>
+                    <li><strong>PECTEAM 2K25</strong> – Best Paper Presentation</li>
+                    <li><strong>NutriMol 2026 IDEATHON</strong> – 2nd Prize</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="reveal" style="width: 100%; max-width: 900px;">
+            <h2><span class="purple-text">Certifications</span></h2>
+            <div class="card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <h3>Professional Certifications</h3>
+                <ul>
+                    <li><strong>Oracle Cloud Infrastructure 2025</strong> – AI Foundation Associate</li>
+                    <li><strong>Infosys</strong> – Network Fundamentals</li>
+                    <li><strong>TATA - FORAGE</strong> – GenAI Powered Data Analytics Job Simulation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-section reveal">
+            <h2 style="font-size: 4rem; margin-bottom: 20px;">Find <span class="purple-text">Me</span> On</h2>
+            <p style="color: #a0a0a0; font-size: 1.3rem; margin-bottom: 40px;">Feel free to connect with me to discuss opportunities, collaborations, or just to say hi!</p>
+            
+            <div class="contact-links">
+                <a href="mailto:yesvanthvishva18@gmail.com">Email Me</a>
+                <a href="tel:+918778528341">Call Me</a>
+                <a href="https://www.linkedin.com/in/yesvanth-vishva-g-4999a8297?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bsbcv79TsTRCSjIJZPJV%2Biw%3D%3D" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Yesvanthvishva18" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. PRO CUSTOM CURSOR LOGIC ---
+        const dot = document.querySelector('.cursor-dot');
+        const outline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            if(window.innerWidth > 768) {
+                dot.style.left = `${posX}px`;
+                dot.style.top = `${posY}px`;
+                
+                outline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            }
+        });
+
+        const interactables = document.querySelectorAll('a, .card, .skill-badge');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if(window.innerWidth > 768) {
+                    outline.style.width = '60px';
+                    outline.style.height = '60px';
+                    outline.style.backgroundColor = 'rgba(199, 112, 240, 0.1)';
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                if(window.innerWidth > 768) {
+                    outline.style.width = '40px';
+                    outline.style.height = '40px';
+                    outline.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+
+        // --- 2. SCROLL REVEAL & ACTIVE NAV HIGHLIGHT LOGIC ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Reveal sections as they enter the viewport
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        setTimeout(() => {
+            document.querySelector('#home .reveal').classList.add('active');
+        }, 100);
+
+        // Highlight active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                // Adjust trigger point based on scroll position
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active-link');
+                }
+            });
+        });
+
+        // --- 3. WAVE ANIMATION CSS ---
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes wave {
+                0% { transform: rotate( 0.0deg) }
+                10% { transform: rotate(14.0deg) }  
+                20% { transform: rotate(-8.0deg) }
+                30% { transform: rotate(14.0deg) }
+                40% { transform: rotate(-4.0deg) }
+                50% { transform: rotate(10.0deg) }
+                60% { transform: rotate( 0.0deg) }  
+                100% { transform: rotate( 0.0deg) }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // --- 4. TYPEWRITER EFFECT ---
+        var typewriterElement = document.getElementById('typewriter');
+        var typewriter = new Typewriter(typewriterElement, {
+            loop: true,
+            delay: 50,
+            deleteSpeed: 20,
+            cursor: '' 
+        });
+
+        typewriter
+            .typeString('AI & Machine Learning Engineer')
+            .pauseFor(2000)
+            .deleteAll()
+            .typeString('Full-Stack Web Developer')
+            .pauseFor(2000)
+            .deleteAll()
+            .typeString('Competitive Coder')
+            .pauseFor(2000)
+            .start();
+
+        // --- 5. PARTICLES.JS ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 70, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#c770f0",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": { "enable": true, "speed": 1.5, "direction": "none", "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "window",
+                "events": {
+                    "onhover": { "enable": true, "mode": "repulse" },
+                    "onclick": { "enable": true, "mode": "push" }
+                },
+                "modes": {
+                    "repulse": { "distance": 100, "duration": 0.4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
